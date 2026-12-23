@@ -10,15 +10,16 @@
   <style>
     :root {
       --bg-cream: #FBF5EC;
-      --bg-warm: #F4E9D8;
-      --ink: #141923;
+      --bg-warm: #F3E6D3;
+      --ink: #121722;
       --ink-sub: #3A4352;
       --orange: #E84A1A;
+      --orange-glow: rgba(232, 74, 26, 0.36);
       --cyan: #0077A8;
       --gold: #D98A00;
-      --glass: rgba(255, 252, 246, 0.72);
-      --glass-strong: rgba(255, 252, 246, 0.92);
-      --line: rgba(20, 25, 35, 0.14);
+      --glass: rgba(255, 252, 246, 0.74);
+      --glass-strong: rgba(255, 252, 246, 0.94);
+      --line: rgba(18, 23, 34, 0.13);
       --radius-xl: 28px;
       --radius-lg: 20px;
       --font-scale: 1;
@@ -38,11 +39,9 @@
       scroll-behavior: auto !important;
     }
 
-    html.reduce-motion .marquee-track {
-      transform: none !important;
-    }
-
-    html.reduce-motion .tilt-card {
+    html.reduce-motion .marquee-track,
+    html.reduce-motion .tilt-card,
+    html.reduce-motion .scroll-progress {
       transform: none !important;
     }
 
@@ -67,7 +66,7 @@
       font-family: 'Noto Sans JP', 'Space Grotesk', sans-serif;
       background-color: var(--bg-cream);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.75;
       overflow-x: hidden;
       position: relative;
     }
@@ -93,7 +92,18 @@
       border-radius: 10px;
     }
 
-    /* 背景：温かい近未来ライト＋マウス追従スポットライト */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), #FFCC5C, var(--cyan));
+      z-index: 100;
+      box-shadow: 0 0 12px var(--orange-glow);
+      transition: width 0.08s linear;
+    }
+
     .fx-bg {
       position: fixed;
       inset: 0;
@@ -106,46 +116,45 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        600px circle at var(--mx) var(--my),
-        rgba(232, 74, 26, 0.14),
-        rgba(0, 119, 168, 0.08) 40%,
+        680px circle at var(--mx) var(--my),
+        rgba(232, 74, 26, 0.16),
+        rgba(0, 119, 168, 0.09) 38%,
         transparent 70%
       );
-      transition: background 0.1s linear;
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.5;
+      filter: blur(85px);
+      opacity: 0.52;
       animation: drift 16s ease-in-out infinite alternate;
     }
 
     .orb-a {
-      width: 520px;
-      height: 520px;
+      width: 540px;
+      height: 540px;
       background: radial-gradient(circle, #FF7A45, transparent 68%);
-      top: -140px;
-      right: -120px;
+      top: -150px;
+      right: -130px;
     }
 
     .orb-b {
-      width: 460px;
-      height: 460px;
+      width: 480px;
+      height: 480px;
       background: radial-gradient(circle, #2CC5E8, transparent 68%);
-      bottom: -80px;
-      left: -120px;
+      bottom: -100px;
+      left: -130px;
       animation-delay: -6s;
     }
 
     .orb-c {
-      width: 380px;
-      height: 380px;
+      width: 400px;
+      height: 400px;
       background: radial-gradient(circle, #FFCC5C, transparent 68%);
-      top: 42%;
-      left: 38%;
-      opacity: 0.35;
+      top: 40%;
+      left: 36%;
+      opacity: 0.38;
       animation-delay: -10s;
     }
 
@@ -153,15 +162,15 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(20, 25, 35, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 25, 35, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(18, 23, 34, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 23, 34, 0.05) 1px, transparent 1px);
       background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at 50% 30%, black 25%, transparent 82%);
+      mask-image: radial-gradient(ellipse at 50% 30%, black 26%, transparent 82%);
     }
 
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, -30px) scale(1.12); }
+      100% { transform: translate(44px, -32px) scale(1.14); }
     }
 
     .container {
@@ -169,7 +178,6 @@
       margin-inline: auto;
     }
 
-    /* アクセシビリティバー */
     .a11y-bar {
       position: relative;
       z-index: 40;
@@ -203,13 +211,12 @@
       border-color: #FFD166;
     }
 
-    /* ヘッダー */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(18px);
-      background: rgba(251, 245, 236, 0.78);
+      backdrop-filter: blur(20px);
+      background: rgba(251, 245, 236, 0.8);
       border-bottom: 1px solid var(--line);
     }
 
@@ -237,24 +244,24 @@
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.1em;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: linear-gradient(120deg, var(--orange), var(--gold));
       color: #fff;
-      box-shadow: 0 4px 16px rgba(232, 74, 26, 0.32);
+      box-shadow: 0 4px 18px var(--orange-glow);
     }
 
     .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 18px;
     }
 
     .nav a {
       text-decoration: none;
       color: var(--ink);
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       position: relative;
       padding: 4px 0;
     }
@@ -265,20 +272,25 @@
       left: 0;
       bottom: 0;
       width: 0;
-      height: 2px;
+      height: 2.5px;
+      border-radius: 999px;
       background: linear-gradient(90deg, var(--orange), var(--cyan));
       transition: width 0.28s ease;
     }
 
-    .nav a:hover::after {
+    .nav a:hover::after,
+    .nav a.is-active::after {
       width: 100%;
     }
 
-    /* ヒーロー */
+    .nav a.is-active {
+      color: var(--orange);
+    }
+
     .hero {
       position: relative;
       z-index: 1;
-      padding: 72px 0 48px;
+      padding: 72px 0 46px;
     }
 
     .hero-grid {
@@ -296,10 +308,10 @@
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      padding: 7px 15px;
+      padding: 7px 16px;
       border-radius: 999px;
       background: var(--glass-strong);
-      border: 1px solid rgba(0, 119, 168, 0.28);
+      border: 1px solid rgba(0, 119, 168, 0.3);
       color: var(--cyan);
       margin: 0 0 20px;
     }
@@ -315,7 +327,7 @@
 
     @keyframes ringPulse {
       0% { box-shadow: 0 0 0 0 rgba(232, 74, 26, 0.55); }
-      70% { box-shadow: 0 0 0 10px rgba(232, 74, 26, 0); }
+      70% { box-shadow: 0 0 0 11px rgba(232, 74, 26, 0); }
       100% { box-shadow: 0 0 0 0 rgba(232, 74, 26, 0); }
     }
 
@@ -328,17 +340,24 @@
     }
 
     .hero-title .neon-warm {
-      background: linear-gradient(120deg, var(--orange) 0%, #F07B1A 45%, var(--cyan) 100%);
+      background: linear-gradient(115deg, var(--orange) 0%, #F07B1A 40%, var(--cyan) 95%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      animation: textShimmer 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
     }
 
     .hero-lead {
-      margin: 0 0 32px;
-      font-size: 1.08rem;
+      margin: 0 0 28px;
+      font-size: 1.06rem;
       color: var(--ink-sub);
-      max-width: 54ch;
+      max-width: 56ch;
     }
 
     .hero-actions {
@@ -352,38 +371,37 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 26px;
+      padding: 13px 26px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }
 
     .btn:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--orange), #F06D1F);
       color: #fff;
-      box-shadow: 0 14px 32px rgba(232, 74, 26, 0.34);
+      box-shadow: 0 14px 34px var(--orange-glow);
     }
 
     .btn-ghost {
       background: var(--glass-strong);
       color: var(--ink);
       border-color: var(--line);
-      box-shadow: 0 10px 26px rgba(20, 25, 35, 0.08);
+      box-shadow: 0 10px 26px rgba(18, 23, 34, 0.08);
     }
 
-    /* 近未来3Dチルト・ガラスカード */
     .glass-card {
       background: var(--glass);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-xl);
       box-shadow: 0 24px 60px rgba(28, 22, 16, 0.11);
       position: relative;
@@ -394,13 +412,13 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 45%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), transparent 46%);
       pointer-events: none;
     }
 
     .tilt-card {
       transform-style: preserve-3d;
-      transition: transform 0.18s ease-out;
+      will-change: transform;
     }
 
     .hud-card {
@@ -410,7 +428,6 @@
     .hud-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
@@ -420,8 +437,8 @@
     }
 
     .hud-title {
-      margin: 0 0 18px;
-      font-size: 1.35rem;
+      margin: 0 0 16px;
+      font-size: 1.3rem;
       font-weight: 900;
     }
 
@@ -429,16 +446,15 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .cd-cell {
       background: #FFFDF8;
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 14px 6px;
+      padding: 12px 6px;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
     }
 
     .cd-cell span {
@@ -448,6 +464,7 @@
       font-weight: 700;
       color: var(--ink);
       line-height: 1.15;
+      font-variant-numeric: tabular-nums;
     }
 
     .cd-cell small {
@@ -458,16 +475,15 @@
 
     .hud-meta {
       margin: 0;
-      padding: 16px 0 0;
+      padding: 14px 0 0;
       list-style: none;
       border-top: 1px solid var(--line);
       display: grid;
       gap: 8px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--ink-sub);
     }
 
-    /* 流れるマーキー帯（近未来フェス感） */
     .marquee-wrap {
       position: relative;
       z-index: 2;
@@ -475,10 +491,8 @@
       background: var(--ink);
       color: #FBF5EC;
       padding: 14px 0;
-      margin: 24px 0 10px;
+      margin: 24px 0 8px;
       transform: rotate(-1.2deg) scale(1.02);
-      border-top: 1px solid rgba(255,255,255,0.18);
-      border-bottom: 1px solid rgba(255,255,255,0.18);
     }
 
     .marquee-track {
@@ -488,7 +502,7 @@
       animation: scrollMarquee 26s linear infinite;
       font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: 0.08em;
     }
 
@@ -503,16 +517,15 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* セクション */
     .section {
       position: relative;
       z-index: 1;
-      padding: 76px 0;
+      padding: 72px 0;
     }
 
     .sec-head {
-      max-width: 68ch;
-      margin-bottom: 36px;
+      max-width: 72ch;
+      margin-bottom: 32px;
     }
 
     .kicker {
@@ -527,9 +540,9 @@
 
     .sec-head h2 {
       margin: 0 0 12px;
-      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.22;
       letter-spacing: -0.02em;
     }
 
@@ -538,108 +551,164 @@
       color: var(--ink-sub);
     }
 
-    /* Bentoグリッド */
     .bento {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
-    .bento-card {
+    .card-pad {
       padding: 28px;
     }
 
     .bento-num {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 700;
       line-height: 1;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       background: linear-gradient(120deg, var(--orange), var(--cyan));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .bento-card h3 {
+    .card-pad h3 {
       margin: 0 0 10px;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
     }
 
-    .bento-card p {
-      margin: 0;
+    .card-pad p,
+    .card-pad li {
       color: var(--ink-sub);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    /* 会場カード */
-    .venues {
+    .card-pad p {
+      margin: 0;
+    }
+
+    .clean-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 26px;
+      gap: 6px;
     }
 
-    .venue-card {
-      padding: 32px;
-    }
-
-    .venue-tag {
+    .tag {
       display: inline-block;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 5px 12px;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--ink);
       color: #FBF5EC;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .venue-tag.alt {
+    .tag.cyan {
       background: var(--cyan);
     }
 
-    .venue-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.4rem;
+    .tag.orange {
+      background: var(--orange);
     }
 
-    .venue-card p {
-      margin: 0;
+    /* フィルタタブ（活動・参画エリア） */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--glass-strong);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FBF5EC;
+      border-color: var(--ink);
+    }
+
+    .activity-card[hidden] {
+      display: none;
+    }
+
+    .info-table-wrap {
+      margin-top: 26px;
+      padding: 24px 28px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .info-table th {
+      width: 220px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .info-table td {
       color: var(--ink-sub);
     }
 
     .notice-bar {
-      margin-top: 24px;
+      margin-top: 22px;
       padding: 15px 20px;
       border-radius: var(--radius-lg);
       background: var(--glass-strong);
-      border: 1px dashed rgba(20, 25, 35, 0.28);
-      font-size: 0.92rem;
+      border: 1px dashed rgba(18, 23, 34, 0.28);
+      font-size: 0.9rem;
       color: var(--ink-sub);
     }
 
-    /* CTA */
     .cta-box {
-      padding: 40px;
+      padding: 38px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      background: linear-gradient(135deg, rgba(255, 252, 246, 0.9), rgba(255, 238, 220, 0.85));
+      background: linear-gradient(135deg, rgba(255, 252, 246, 0.92), rgba(255, 238, 220, 0.88));
     }
 
     .cta-box h2 {
       margin: 4px 0 10px;
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
     }
 
     .cta-box p {
       margin: 0;
       color: var(--ink-sub);
-      max-width: 52ch;
+      max-width: 54ch;
     }
 
     .cta-actions {
@@ -648,7 +717,6 @@
       gap: 12px;
     }
 
-    /* スクロール出現 */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -659,13 +727,12 @@
       transform: translateY(0);
     }
 
-    /* フッター */
     .site-footer {
       position: relative;
       z-index: 1;
-      background: rgba(244, 233, 216, 0.82);
+      background: rgba(243, 230, 211, 0.86);
       border-top: 1px solid var(--line);
-      padding: 32px 0 42px;
+      padding: 32px 0 44px;
       font-size: 0.92rem;
       color: var(--ink-sub);
     }
@@ -677,12 +744,11 @@
       gap: 12px;
     }
 
-    /* モーダル */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: rgba(16, 20, 28, 0.6);
+      background: rgba(16, 20, 28, 0.62);
       backdrop-filter: blur(8px);
       display: grid;
       place-items: center;
@@ -695,7 +761,7 @@
 
     .modal-panel {
       position: relative;
-      width: min(560px, 100%);
+      width: min(580px, 100%);
       padding: 34px;
       background: var(--glass-strong);
     }
@@ -726,8 +792,18 @@
     @media (max-width: 900px) {
       .hero-grid,
       .bento,
-      .venues {
+      .grid-2 {
         grid-template-columns: 1fr;
+      }
+      .info-table th {
+        display: block;
+        width: auto;
+        padding-bottom: 4px;
+        border-bottom: none;
+      }
+      .info-table td {
+        display: block;
+        padding-top: 0;
       }
       .marquee-wrap {
         transform: none;
@@ -738,7 +814,6 @@
 <body>
   <a class="skip-link" href="#main">本文へスキップ</a>
 
-  <!-- ユニバーサルデザイン・バー -->
   <div class="a11y-bar" role="region" aria-label="表示サポート設定">
     <div class="container a11y-inner">
       <strong>表示サポート：</strong>
@@ -751,7 +826,6 @@
     </div>
   </div>
 
-  <!-- 背景エフェクト -->
   <div class="fx-bg" aria-hidden="true">
     <div class="orb orb-a"></div>
     <div class="orb orb-b"></div>
@@ -768,6 +842,7 @@
       </a>
       <nav class="nav" aria-label="メインナビゲーション">
         <a href="#concept">理念</a>
+        <a href="#activities">活動・企画</a>
         <a href="#event">2027.08.14</a>
         <a href="#join">参画する</a>
       </nav>
@@ -787,12 +862,12 @@
             <span class="neon-warm">もう一度。</span>
           </h1>
           <p class="hero-lead">
-            若者が輝き、挑戦し、世代を超えて響き合う岡崎の文化プロジェクト。
-            学校の中だけにとどまらない「表現と挑戦のうねり」を、ここから動かします。
+            愛知県岡崎市を拠点とする、市民参加型・若者主体の文化プロジェクト「岡崎おとまち」。
+            音楽や表現を入口に、若者の挑戦が次の挑戦を生み、世代や立場を超えてつながる文化を育てます。
           </p>
           <div class="hero-actions">
-            <a href="#event" class="btn btn-primary">開催概要を見る</a>
-            <a href="#join" class="btn btn-ghost">一緒に創る（参画案内）</a>
+            <a href="#event" class="btn btn-primary">2027年8月14日 イベント情報</a>
+            <a href="#activities" class="btn btn-ghost">活動・企画を見る</a>
           </div>
         </div>
 
@@ -809,14 +884,14 @@
             <div class="cd-cell"><span id="cd-secs">--</span><small>秒</small></div>
           </div>
           <ul class="hud-meta">
+            <li><strong>開催日：</strong>2027年8月14日（土）</li>
             <li><strong>会場：</strong>岡崎市民会館 あおいホール ／ 甲山会館</li>
-            <li><strong>対象：</strong>全世代（子ども・若者・大人・シニア・企業・地域）</li>
+            <li><strong>コンセプト：</strong>「青春を、もう一度。」</li>
           </ul>
         </aside>
       </div>
     </section>
 
-    <!-- 流れる近未来ティッカー -->
     <div class="marquee-wrap" aria-hidden="true">
       <div class="marquee-track">
         <span>OKAZAKI OTOMACHI 2027.08.14</span>
@@ -830,101 +905,209 @@
       </div>
     </div>
 
+    <!-- 理念・中核 -->
     <section class="section" id="concept">
       <div class="container">
         <div class="sec-head reveal">
           <span class="kicker">VISION &amp; CORE</span>
-          <h2>若者の挑戦が、次の挑戦を生む。</h2>
+          <h2>若者の挑戦が、次の挑戦を生む「ロイター板」に。</h2>
           <p>
-            岡崎おとまちは、単発の音楽イベントではありません。
-            若者が企画・運営・表現の主体となり、地域や多様な世代とつながりながら
-            未来の文化を育て続ける「ロイター板」です。
+            単発のイベントで終わらせず、若者が企画・運営・表現の主体となり、
+            子ども・大人・高齢者・学校・企業・地域団体と支え合いながら岡崎の文化を根づかせます。
           </p>
         </div>
 
         <div class="bento">
-          <article class="glass-card tilt-card bento-card reveal">
+          <article class="glass-card tilt-card card-pad reveal">
             <div class="bento-num">01</div>
             <h3>青春を、もう一度。</h3>
             <p>
-              年齢や立場に関係なく、新しい一歩を踏み出す瞬間が青春。
-              学校行事を十分に経験できなかった世代にも、表現と出会いの場を届けます。
+              青春は学校や学生時代の中だけに閉じ込めない。年齢や立場を問わず新しい一歩を踏み出す瞬間を大切にし、
+              文化祭や行事を十分に経験できなかった世代にも表現と交流の場を届けます。
             </p>
           </article>
-          <article class="glass-card tilt-card bento-card reveal">
+          <article class="glass-card tilt-card card-pad reveal">
             <div class="bento-num">02</div>
-            <h3>主体性と信頼の両立</h3>
+            <h3>主体性と安全・信頼の両立</h3>
             <p>
-              若者の勢いを尊重しながら、安全管理や専門性は大人・地域と支え合います。
-              安心して挑戦できる仕組みを大切にしています。
+              若者が企画や運営に挑戦できる機会をつくりつつ、安全管理・会計・会場調整・専門知識などは
+              大人や関係機関と適切に連携。若者に過度な負担を押し付けない仕組みを整えます。
             </p>
           </article>
-          <article class="glass-card tilt-card bento-card reveal">
+          <article class="glass-card tilt-card card-pad reveal">
             <div class="bento-num">03</div>
-            <h3>世代を超えるつながり</h3>
+            <h3>多世代・地域とのつながり</h3>
             <p>
-              音楽・ダンス・展示・体験・交流。子どもから高齢者、企業、学校、団体まで、
-              誰もが役割を持って参加できる開かれた場です。
+              若者だけで完結せず、子どもとその保護者、高齢者、地域住民、企業・商店、NPO、学校、行政などが
+              互いに役割を持ち、岡崎市の文化的な魅力と地域のつながりを広げます。
             </p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- 活動・企画（#activities） -->
+    <section class="section" id="activities">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">ACTIVITIES &amp; INITIATIVES</span>
+          <h2>表現・体験・運営・地域連携の活動</h2>
+          <p>
+            音楽や文化芸術を入口に、多様な関わり方を設計しています。
+            気になる分野で絞り込んで確認できます（企画の詳細は順次検討・確定します）。
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="活動分野の絞り込み">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" class="filter-btn" data-filter="stage" aria-pressed="false">表現・ステージ</button>
+          <button type="button" class="filter-btn" data-filter="community" aria-pressed="false">ブース・交流・地域</button>
+          <button type="button" class="filter-btn" data-filter="team" aria-pressed="false">運営・参画</button>
+        </div>
+
+        <div class="bento">
+          <article class="glass-card tilt-card card-pad reveal activity-card" data-category="stage">
+            <span class="tag orange">表現・ステージ</span>
+            <h3>音楽・演奏・歌唱・ダンス</h3>
+            <p>
+              あおいホールを中心に、若者や地域の表現者がステージで発表する機会を検討。
+              経験の多少にかかわらず、挑戦の一歩を応援します。
+            </p>
+          </article>
+
+          <article class="glass-card tilt-card card-pad reveal activity-card" data-category="community">
+            <span class="tag cyan">ブース・交流・地域</span>
+            <h3>団体紹介・体験・販売企画</h3>
+            <p>
+              甲山会館を中心に、企業・商店・市民活動団体・若者企画によるブースや体験・交流・販売などを検討。
+              来場者が直接触れ、会話が生まれる場を目指します。
+            </p>
+          </article>
+
+          <article class="glass-card tilt-card card-pad reveal activity-card" data-category="team">
+            <span class="tag">運営・参画</span>
+            <h3>おとまち実行委員会・当日ボランティア</h3>
+            <p>
+              企画・会場運営・会計管理・広報・地域連携などを担う実行委員会と、
+              受付・誘導・案内・設営補助などを担う当日ボランティアを区別して体制を整えます。
+            </p>
+          </article>
+
+          <article class="glass-card tilt-card card-pad reveal activity-card" data-category="stage">
+            <span class="tag orange">表現・ステージ</span>
+            <h3>パフォーマンス・発表の場づくり</h3>
+            <p>
+              音楽だけでなく、ダンスや各種パフォーマンスなど幅広い表現を受け入れ、
+              見る人にも「自分も挑戦してみたい」という刺激が生まれるステージを目指します。
+            </p>
+          </article>
+
+          <article class="glass-card tilt-card card-pad reveal activity-card" data-category="community">
+            <span class="tag cyan">ブース・交流・地域</span>
+            <h3>学校・企業・団体・QURUWAとの連携</h3>
+            <p>
+              地域の学校・若者団体・商店・企業・市民活動団体との協力や、岡崎市の地域づくりの枠組みである
+              QURUWAとの接点など、地域に開かれた連携を模索しています。
+            </p>
+          </article>
+
+          <article class="glass-card tilt-card card-pad reveal activity-card" data-category="team">
+            <span class="tag">運営・参画</span>
+            <h3>公式Instagramでの発信・つながり</h3>
+            <p>
+              2026年11月27日に開設した公式Instagramを通じて、理念や活動の様子、イベント情報を継続的に発信。
+              オンラインとリアルをつなぎます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2027年8月14日 イベント概要 -->
     <section class="section" id="event">
       <div class="container">
         <div class="sec-head reveal">
           <span class="kicker">2027.08.14 MAIN EVENT</span>
-          <h2>2つの会場が響き合う1日</h2>
+          <h2>2027年8月14日（土）メインイベント概要</h2>
           <p>
-            あおいホールのステージ熱量と、甲山会館の地域交流。
-            それぞれの役割を活かした空間づくりを進めています。
+            会場は<strong>岡崎市民会館 あおいホール</strong>および<strong>甲山会館</strong>。
+            2つの会場の特性を活かし、ステージ発表とブース・交流の両輪で構成を検討しています。
           </p>
         </div>
 
-        <div class="venues">
-          <article class="glass-card tilt-card venue-card reveal">
-            <span class="venue-tag">STAGE &amp; SOUND</span>
-            <h3>岡崎市民会館 あおいホール</h3>
-            <p>
-              音楽、演奏、ダンスなどのステージ発表を中心としたエリア。
-              表現者の想いと観客のエネルギーがダイレクトに交わるメインステージを想定しています。
-            </p>
+        <div class="grid-2">
+          <article class="glass-card tilt-card card-pad reveal">
+            <span class="tag">あおいホール</span>
+            <h3>ステージ発表を中心としたエリア</h3>
+            <ul class="clean-list">
+              <li>音楽・演奏・ダンスなどのステージ表現を想定</li>
+              <li>会場内での販売企画も検討中</li>
+              <li>客席の雰囲気や運営計画は安全管理・施設条件を踏まえて調整</li>
+            </ul>
           </article>
 
-          <article class="glass-card tilt-card venue-card reveal">
-            <span class="venue-tag alt">BOOTH &amp; LINK</span>
-            <h3>甲山会館</h3>
-            <p>
-              企業や市民活動団体によるブースを中心としたエリア。
-              紹介・体験・交流・販売企画など、人と地域が直接つながる場を目指しています。
-            </p>
+          <article class="glass-card tilt-card card-pad reveal">
+            <span class="tag cyan">甲山会館</span>
+            <h3>企業・市民活動団体ブースを中心としたエリア</h3>
+            <ul class="clean-list">
+              <li>企業・商店・市民活動団体などによるブース出展を想定</li>
+              <li>団体紹介、体験、交流、販売企画などの機能を検討</li>
+              <li>多世代が立ち寄り、地域の魅力や活動に出会える空間づくり</li>
+            </ul>
           </article>
         </div>
 
+        <div class="glass-card info-table-wrap reveal">
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <th>開催予定日</th>
+                <td>2027年8月14日（土）</td>
+              </tr>
+              <tr>
+                <th>イベントコンセプト</th>
+                <td>「青春を、もう一度。」</td>
+              </tr>
+              <tr>
+                <th>会場</th>
+                <td>岡崎市民会館 あおいホール ／ 甲山会館</td>
+              </tr>
+              <tr>
+                <th>想定する来場者</th>
+                <td>全世代（中・高・大学生、コロナ禍で学校行事を十分に経験できなかった世代、子どもと保護者、高齢者・地域住民、団体・企業・文化芸術関係者など）</td>
+              </tr>
+              <tr>
+                <th>今後の確定事項</th>
+                <td>開催時間・タイムテーブル・出演/出展募集要項・参加条件・飲食や安全管理の詳細は、正式決定後に順次お知らせします。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="notice-bar reveal">
-          ※タイムテーブル、募集要項、参加条件、飲食・安全管理などの詳細は、正式に確定した情報から順次掲載します。
+          ※お盆時期の開催にあたり、出演・協力団体の予定や安全・集客面を丁寧に検討しながら準備を進めています。未確定の情報は確定事項として扱わず、整い次第ご案内します。
         </div>
       </div>
     </section>
 
+    <!-- 参画・つながる -->
     <section class="section" id="join">
       <div class="container">
         <div class="glass-card cta-box reveal">
           <div>
             <span class="kicker">JOIN THE MOVEMENT</span>
-            <h2>見るだけで終わらせない。</h2>
+            <h2>応援・参加・協力の入口</h2>
             <p>
-              出演・出展、実行委員、当日ボランティア、企業・団体の協力など、
-              あなたに合った形で岡崎おとまちに参加できます。
+              「何かやってみたい」「話を聞いてみたい」「地域や企業として関わりたい」という想いを歓迎します。
+              関わり方の整理や最新の発信は、こちらから確認できます。
             </p>
           </div>
           <div class="cta-actions">
             <button type="button" class="btn btn-primary" id="openJoinModalBtn">
-              関わり方を見る
+              参画・関わり方の詳細を見る
             </button>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              公式Instagram ↗
+              公式Instagramへ ↗
             </a>
           </div>
         </div>
@@ -934,7 +1117,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span><strong>岡崎おとまち</strong>｜愛知県岡崎市・市民参加型文化プロジェクト</span>
+      <span><strong>岡崎おとまち</strong>｜愛知県岡崎市を拠点とする市民参加型・若者主体の文化プロジェクト</span>
       <span>© 岡崎おとまち All Rights Reserved.</span>
     </div>
   </footer>
@@ -942,21 +1125,28 @@
   <div class="modal-backdrop" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="glass-card modal-panel">
       <button type="button" class="modal-close" id="closeJoinModalBtn" aria-label="閉じる">✕</button>
-      <span class="kicker">HOW TO JOIN</span>
-      <h3 id="modalTitle">岡崎おとまちへの参画スタイル</h3>
+      <span class="kicker">HOW TO PARTICIPATE</span>
+      <h3 id="modalTitle">岡崎おとまちへの関わり方</h3>
       <ul class="modal-list">
-        <li><strong>表現する：</strong>音楽・演奏・ダンスなどのステージ出演。</li>
-        <li><strong>届ける・つながる：</strong>企業・市民活動団体によるブース出展・体験企画。</li>
-        <li><strong>支える・創る：</strong>実行委員会、当日ボランティア、広報・地域連携。</li>
+        <li><strong>出演・パフォーマンス：</strong>音楽・演奏・ダンス・発表などでの参加（募集要項は順次案内）。</li>
+        <li><strong>出展・企画・販売：</strong>企業・商店・市民活動団体などによるブースや体験・交流企画。</li>
+        <li><strong>実行委員会・当日ボランティア：</strong>企画・運営の中核を担う実行委員や、当日サポートのボランティア。</li>
+        <li><strong>地域連携・協賛・広報協力：</strong>学校・地域団体・企業との連携や情報発信のサポート。</li>
       </ul>
-      <p>正式な募集要項と応募フォームは、準備が整い次第ご案内します。</p>
+      <p>
+        ※未成年の方が関わる場合は、安全管理や保護者への説明・連絡体制を大切に進めます。具体的な募集開始時期は確定次第お知らせします。
+      </p>
     </div>
   </div>
 
   <script>
     (() => {
       const htmlEl = document.documentElement;
-      const root = document.documentElement;
+
+      const progressBar = document.createElement("div");
+      progressBar.className = "scroll-progress";
+      progressBar.setAttribute("aria-hidden", "true");
+      document.body.prepend(progressBar);
 
       // 文字サイズ切り替え
       const fontBtn = document.getElementById("fontToggleBtn");
@@ -976,6 +1166,11 @@
         htmlEl.classList.toggle("reduce-motion", reduceMotion);
         motionBtn.setAttribute("aria-pressed", String(reduceMotion));
         motionBtn.textContent = reduceMotion ? "動きの演出：OFF" : "動きの演出：ON";
+        if (reduceMotion) {
+          document.querySelectorAll(".tilt-card").forEach((c) => {
+            c.style.transform = "";
+          });
+        }
       });
 
       // マウス追従スポットライト
@@ -983,21 +1178,35 @@
         if (reduceMotion) return;
         const x = (e.clientX / window.innerWidth) * 100;
         const y = (e.clientY / window.innerHeight) * 100;
-        root.style.setProperty("--mx", `${x}%`);
-        root.style.setProperty("--my", `${y}%`);
+        htmlEl.style.setProperty("--mx", `${x}%`);
+        htmlEl.style.setProperty("--my", `${y}%`);
       });
 
-      // 3Dチルト（カードに立体的な動き）
+      // 3Dチルト
       document.querySelectorAll(".tilt-card").forEach((card) => {
         card.addEventListener("pointermove", (e) => {
           if (reduceMotion) return;
           const rect = card.getBoundingClientRect();
           const px = (e.clientX - rect.left) / rect.width - 0.5;
           const py = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateY(${px * 8}deg) rotateX(${py * -8}deg) translateY(-4px)`;
+          card.style.transform = `perspective(950px) rotateY(${px * 8}deg) rotateX(${py * -8}deg) translateY(-4px)`;
         });
         card.addEventListener("pointerleave", () => {
           card.style.transform = "";
+        });
+      });
+
+      // 活動フィルタリング（#activities）
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const activityCards = document.querySelectorAll(".activity-card");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter || "all";
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          activityCards.forEach((card) => {
+            const cat = card.dataset.category;
+            card.hidden = !(filter === "all" || cat === filter);
+          });
         });
       });
 
@@ -1018,6 +1227,31 @@
       tick();
       setInterval(tick, 1000);
 
+      // スクロール進行度＆ナビ現在地
+      const navLinks = document.querySelectorAll(".nav a");
+      const sections = Array.from(navLinks)
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = `${pct}%`;
+
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (scrollTop >= sec.offsetTop - 160) {
+            currentId = sec.id;
+          }
+        });
+        navLinks.forEach((a) => {
+          a.classList.toggle("is-active", a.getAttribute("href") === `#${currentId}`);
+        });
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
       // スクロール出現
       const reveals = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
@@ -1030,7 +1264,7 @@
               }
             });
           },
-          { threshold: 0.1 }
+          { threshold: 0.08 }
         );
         reveals.forEach((el) => io.observe(el));
       } else {
