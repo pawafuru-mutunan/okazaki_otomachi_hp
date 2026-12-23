@@ -1,7 +1,7 @@
 (() => {
   const htmlEl = document.documentElement;
 
-  // スクロール進行度バーを自動生成して最上部に配置
+  // スクロール進行度バー
   const progressBar = document.createElement("div");
   progressBar.className = "scroll-progress";
   progressBar.setAttribute("aria-hidden", "true");
@@ -17,7 +17,7 @@
     fontBtn.textContent = largeFont ? "文字サイズ：大きめ" : "文字サイズ：標準";
   });
 
-  // 2. 動きの演出ON/OFF（すべてのエフェクトと連動）
+  // 2. 動きの演出ON/OFF
   const motionBtn = document.getElementById("motionToggleBtn");
   let reduceMotion = false;
   motionBtn?.addEventListener("click", () => {
@@ -41,21 +41,35 @@
     htmlEl.style.setProperty("--my", `${y}%`);
   });
 
-  // 4. 3Dチルト（カードに立体的な傾き）
+  // 4. 3Dチルト
   document.querySelectorAll(".tilt-card").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       if (reduceMotion) return;
       const rect = card.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width - 0.5;
       const py = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(950px) rotateY(${px * 9}deg) rotateX(${py * -9}deg) translateY(-5px)`;
+      card.style.transform = `perspective(950px) rotateY(${px * 8}deg) rotateX(${py * -8}deg) translateY(-4px)`;
     });
     card.addEventListener("pointerleave", () => {
       card.style.transform = "";
     });
   });
 
-  // 5. カウントダウン（2027年8月14日 09:00 JST）
+  // 5. 活動・企画の絞り込み（#activities）
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const activityCards = document.querySelectorAll(".activity-card");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter || "all";
+      filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      activityCards.forEach((card) => {
+        const cat = card.dataset.category;
+        card.hidden = !(filter === "all" || cat === filter);
+      });
+    });
+  });
+
+  // 6. カウントダウン（2027年8月14日 09:00 JST）
   const target = new Date("2027-08-14T09:00:00+09:00").getTime();
   const dEl = document.getElementById("cd-days");
   const hEl = document.getElementById("cd-hours");
@@ -72,7 +86,7 @@
   tick();
   setInterval(tick, 1000);
 
-  // 6. スクロール進行度バー & ナビの現在地ハイライト
+  // 7. スクロール進行度＆ナビ現在地ハイライト
   const navLinks = document.querySelectorAll(".nav a");
   const sections = Array.from(navLinks)
     .map((a) => document.querySelector(a.getAttribute("href")))
@@ -97,7 +111,7 @@
   window.addEventListener("scroll", updateScrollUI, { passive: true });
   updateScrollUI();
 
-  // 7. スクロール出現演出
+  // 8. スクロール出現
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
@@ -109,14 +123,14 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // 8. 参画モーダル開閉 & Escキー対応
+  // 9. 参画モーダル開閉 & Escキー対応
   const modal = document.getElementById("joinModal");
   const openBtn = document.getElementById("openJoinModalBtn");
   const closeBtn = document.getElementById("closeJoinModalBtn");
